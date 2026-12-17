@@ -3,7 +3,7 @@
 ### Chat with your documents using Retrieval-Augmented Generation (RAG).
 
 <p align="center">
-  <img src="assets/docchat-demo.png" alt="DocChat Application Preview" width="850">
+  <img width="1881" height="911" alt="image" src="https://github.com/user-attachments/assets/7e9abb71-784c-40df-9a1d-417018522883" />
 </p>
 
 <p align="center">
