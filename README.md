@@ -5,9 +5,6 @@
 <!-- SCREENSHOT PLACEHOLDER
 ![DocChat screenshot](docs/screenshot.png)
 -->
-
-**Live demo:** _add your Streamlit Cloud URL here after deployment_
-
 ---
 
 ## Table of Contents
