@@ -6,7 +6,7 @@ Run once:  python data/create_sample_pdf.py
 The generated PDF covers retrieval-augmented generation concepts so the
 evaluate.py QA pairs make semantic sense.  After running this, update the
 expected_page and expected_keywords fields in evaluate.py to match what
-each question should retrieve.
+each question should retrieve. 
 """
 
 from pathlib import Path
