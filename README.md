@@ -1,158 +1,258 @@
-# 📄 DocChat – RAG-Based Document Question Answering Chatbot
+# 📄 DocChat – AI-Powered Document Question Answering System
 
+### Chat with your documents using Retrieval-Augmented Generation (RAG).
 
+<p align="center">
+  <img src="assets/docchat-demo.png" alt="DocChat Application Preview" width="850">
+</p>
 
-## 📸 Application Preview
+<p align="center">
+  <b>Upload Documents • Ask Questions • Get Context-Aware Answers</b>
+</p>
 
-<img width="1881" height="911" alt="image" src="https://github.com/user-attachments/assets/e6def695-c06d-4e8b-bad1-4040d6f9c822" />
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python" alt="Python">
+  <img src="https://img.shields.io/badge/Framework-Streamlit-FF4B4B?logo=streamlit" alt="Streamlit">
+  <img src="https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?logo=google" alt="Gemini">
+  <img src="https://img.shields.io/badge/Vector%20Database-ChromaDB-green" alt="ChromaDB">
+  <img src="https://img.shields.io/badge/AI-RAG-purple" alt="RAG">
+</p>
 
-
-**GitHub Repository:** https://github.com/sayalimore25/docchat
+<p align="center">
+  <a href="https://github.com/sayalimore25/docchat">GitHub Repository</a>
+</p>
 
 ---
 
 ## 📌 Table of Contents
 
-1. [Overview](#-overview)
-2. [Key Features](#-key-features)
-3. [How It Works](#-how-it-works)
-4. [System Architecture](#-system-architecture)
-5. [Technology Stack](#-technology-stack)
-6. [Project Structure](#-project-structure)
-7. [Installation and Setup](#-installation-and-setup)
-8. [Google Gemini API Configuration](#-google-gemini-api-configuration)
-9. [Evaluation Results](#-evaluation-results)
-10. [Limitations](#-limitations)
-11. [Future Enhancements](#-future-enhancements)
-12. [Author](#-author)
+- [1. Project Overview](#-1-project-overview)
+- [2. Problem Statement](#-2-problem-statement)
+- [3. Project Objectives](#-3-project-objectives)
+- [4. Key Features](#-4-key-features)
+- [5. How DocChat Works](#-5-how-docchat-works)
+- [6. System Architecture](#-6-system-architecture)
+- [7. Technology Stack](#-7-technology-stack)
+- [8. Project Structure](#-8-project-structure)
+- [9. Installation and Setup](#-9-installation-and-setup)
+- [10. Google Gemini API Configuration](#-10-google-gemini-api-configuration)
+- [11. Application Usage](#-11-application-usage)
+- [12. Testing and Evaluation](#-12-testing-and-evaluation)
+- [13. Evaluation Metrics](#-13-evaluation-metrics)
+- [14. Limitations](#-14-limitations)
+- [15. Future Enhancements](#-15-future-enhancements)
+- [16. Learning Outcomes](#-16-learning-outcomes)
+- [17. Author](#-17-author)
+- [18. Acknowledgements](#-18-acknowledgements)
 
 ---
 
-## 🚀 Overview
+## 🚀 1. Project Overview
 
-**DocChat** is an intelligent Retrieval-Augmented Generation (RAG) chatbot that allows users to upload multiple PDF and TXT documents and ask questions based on their content.
+**DocChat** is an AI-powered document question-answering chatbot built using **Retrieval-Augmented Generation (RAG)**.
 
-Instead of generating answers from general knowledge, DocChat retrieves relevant information from uploaded documents and uses Google's Gemini API to generate context-based responses.
+It allows users to upload multiple PDF and TXT documents and ask questions based on their content through an interactive conversational interface.
 
-It also provides source citations, including document names, page numbers, and relevant text excerpts.
+Instead of depending entirely on the general knowledge of an AI model, DocChat retrieves relevant information from uploaded documents and uses Google's Gemini API to generate context-aware responses.
 
-The project demonstrates the practical implementation of document processing, semantic search, vector databases, Large Language Models (LLMs), and conversational AI.
+The system also provides source citations, including document names, page numbers, and relevant text excerpts, helping users understand where the answers come from.
 
-### 🎯 Project Objectives
+### What makes DocChat useful?
 
-- Build an intelligent document question-answering system.
-- Implement a complete Retrieval-Augmented Generation pipeline.
-- Retrieve relevant information using vector embeddings.
-- Generate context-aware answers using Gemini.
-- Provide source references for better transparency.
-- Develop a practical AI-based application.
+- Users can interact with their own documents.
+- Information can be retrieved using semantic similarity.
+- Answers are generated using relevant document context.
+- Follow-up questions can use previous conversation history.
+- Source references improve answer transparency.
+
+**The main goal is to make document searching and information retrieval faster, easier, and more interactive.**
 
 ---
 
-## ✨ Key Features
+## 🎯 2. Problem Statement
+
+Reading and searching through large PDF and text documents manually can be time-consuming and inefficient.
+
+Traditional keyword-based searching may fail to identify relevant information when users express their questions differently from the wording used in documents.
+
+There is a need for an intelligent system that can understand user questions, retrieve relevant information from uploaded documents, and generate meaningful answers with supporting references.
+
+**Proposed Solution:**
+
+DocChat uses Retrieval-Augmented Generation (RAG), semantic search, vector embeddings, and Google's Gemini API to provide an interactive document question-answering experience.
+
+---
+
+## 🎯 3. Project Objectives
+
+1. Develop an AI-powered document question-answering application.
+2. Implement a complete Retrieval-Augmented Generation pipeline.
+3. Extract and process information from PDF and TXT documents.
+4. Convert text into numerical vector embeddings.
+5. Store and retrieve document embeddings using ChromaDB.
+6. Generate context-aware answers using Google's Gemini API.
+7. Maintain conversation history for follow-up questions.
+8. Display document-level and page-level source citations.
+9. Evaluate the retrieval performance of the application.
+
+---
+
+## ✨ 4. Key Features
 
 | No. | Feature | Description |
 |---|---|---|
 | 1 | Multiple Document Upload | Upload multiple PDF and TXT files. |
-| 2 | Document Processing | Extract text and divide it into smaller chunks. |
-| 3 | Semantic Search | Retrieve relevant document chunks using embeddings. |
-| 4 | Vector Database | Store document embeddings using ChromaDB. |
-| 5 | Conversational Chat | Maintain multi-turn conversation history. |
-| 6 | Question Rewriting | Improve follow-up question retrieval using chat history. |
-| 7 | Context-Based Answers | Generate answers using retrieved document information. |
-| 8 | Source Citations | Display source files, page numbers, and text excerpts. |
-| 9 | Streaming Responses | Display generated responses progressively. |
-| 10 | Chat Controls | Clear chat, manage documents, and adjust retrieval settings. |
+| 2 | Document Processing | Extract text and preserve page information. |
+| 3 | Text Chunking | Divide documents into smaller overlapping chunks. |
+| 4 | Semantic Search | Find relevant information using vector similarity. |
+| 5 | Vector Database | Store embeddings using ChromaDB. |
+| 6 | Conversational Chat | Maintain multi-turn conversation history. |
+| 7 | Question Rewriting | Improve follow-up question retrieval using chat history. |
+| 8 | Context-Based Answers | Generate answers using retrieved document information. |
+| 9 | Source Citations | Display source files, page numbers, and text excerpts. |
+| 10 | Streaming Responses | Display generated responses progressively. |
 | 11 | Duplicate Detection | Avoid re-indexing identical uploaded files. |
-| 12 | Evaluation | Measure retrieval performance and response time. |
+| 12 | Retrieval Controls | Configure retrieval settings using the sidebar. |
+| 13 | Chat Management | Clear conversation history and manage documents. |
+| 14 | Evaluation | Measure retrieval performance and response time. |
 
 ---
 
-## ⚙️ How It Works
+## ⚙️ 5. How DocChat Works
 
-DocChat follows a Retrieval-Augmented Generation (RAG) workflow.
+DocChat follows a Retrieval-Augmented Generation (RAG) workflow consisting of two main processes.
 
-### Step 1: Document Upload
-Users upload PDF or TXT documents through the application interface.
+### A. Document Ingestion Pipeline
 
-### Step 2: Text Extraction
-The document loader extracts text and preserves page-level information.
+**Step 1: Document Upload**
 
-### Step 3: Text Chunking
-The extracted text is divided into smaller overlapping chunks.
+Users upload PDF or TXT files through the application interface.
 
-**Chunking Configuration:**
-- Chunk size: 800 characters
-- Chunk overlap: 100 characters
+**Step 2: Text Extraction**
 
-### Step 4: Embedding Generation
-The Sentence Transformers model converts text chunks into numerical vector representations.
+The document loader extracts text from uploaded documents using the PDF and text processing libraries.
 
-**Embedding Model:** `all-MiniLM-L6-v2`
+Page-level information is preserved for source citations.
 
-### Step 5: Vector Storage
-The generated embeddings and associated document metadata are stored in ChromaDB.
+**Step 3: Text Chunking**
 
-### Step 6: Question Processing
-The user enters a question. Follow-up questions can be rewritten using previous conversation history.
+The extracted text is divided into smaller overlapping chunks using Recursive Character Text Splitting.
 
-### Step 7: Similarity Search
-The system searches ChromaDB and retrieves the most relevant document chunks.
+Current configuration:
 
-### Step 8: Answer Generation
-The retrieved context is passed to the Gemini model to generate a response.
+| Parameter | Value |
+|---|---|
+| Chunk Size | 800 characters |
+| Chunk Overlap | 100 characters |
 
-### Step 9: Source Display
-The final answer is displayed with relevant document names, page numbers, and source excerpts.
+**Step 4: Embedding Generation**
+
+The Sentence Transformers model converts each text chunk into a numerical vector representation.
+
+Embedding Model: `all-MiniLM-L6-v2`
+
+**Step 5: Vector Storage**
+
+The generated embeddings and associated metadata are stored in ChromaDB for efficient similarity-based retrieval.
+
+### B. Question Answering Pipeline
+
+**Step 1: User Question**
+
+The user enters a question related to the uploaded documents.
+
+**Step 2: Question Rewriting**
+
+For follow-up questions, previous conversation history can be used to rewrite the query into a more retrieval-friendly question.
+
+**Step 3: Semantic Retrieval**
+
+The system searches ChromaDB and retrieves the most relevant document chunks using similarity search.
+
+**Step 4: Context Preparation**
+
+The retrieved document chunks are combined into a context for the language model.
+
+**Step 5: Answer Generation**
+
+The context and user question are passed to Google's Gemini API to generate an answer.
+
+**Step 6: Response and Citations**
+
+The application displays the generated answer along with relevant source information, such as document names, page numbers, and excerpts.
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ 6. System Architecture
 
-The following diagram illustrates the document ingestion and question-answering pipelines.
+The following architecture illustrates the complete DocChat workflow.
 
 ```mermaid
 flowchart TD
-    A[User Uploads PDF or TXT] --> B[Document Loader]
-    B --> C[Text Extraction]
-    C --> D[Text Chunking]
-    D --> E[Embedding Model]
-    E --> F[(ChromaDB Vector Store)]
+    subgraph A["Document Ingestion"]
+        U["Upload PDF / TXT"]
+        L["Document Loader"]
+        E["Text Extraction"]
+        C["Text Chunking"]
+        EM["Embedding Model"]
+        V[("ChromaDB Vector Store")]
 
-    G[User Question] --> H[Question Rewriting]
-    H --> I[Semantic Search]
-    F --> I
+        U --> L --> E --> C --> EM --> V
+    end
 
-    I --> J{Relevant Context Found?}
-    J -->|Yes| K[Build Context Prompt]
-    J -->|No| L[Fallback Response]
+    subgraph B["Question Answering"]
+        Q["User Question"]
+        R["Question Rewriting"]
+        S["Semantic Search"]
+        D{"Relevant Context Found?"}
+        P["Build Context Prompt"]
+        G["Google Gemini API"]
+        AN["Generate Answer"]
+        F["Fallback Response"]
+        O["Display Answer and Sources"]
 
-    K --> M[Google Gemini API]
-    M --> N[Generate Answer]
-    N --> O[Display Answer and Sources]
-    L --> O
+        Q --> R --> S --> D
+        D -->|Yes| P --> G --> AN --> O
+        D -->|No| F --> O
+    end
+
+    V --> S
 ```
+
+### Architecture Explanation
+
+| Component | Responsibility |
+|---|---|
+| Document Loader | Reads uploaded PDF and TXT files. |
+| Text Chunker | Divides extracted text into smaller chunks. |
+| Embedding Model | Converts text into vector representations. |
+| ChromaDB | Stores and retrieves document embeddings. |
+| Question Rewriter | Uses chat history to improve follow-up queries. |
+| Retriever | Finds relevant document chunks. |
+| Gemini API | Generates answers from retrieved context. |
+| Streamlit UI | Displays the chatbot interface and responses. |
 
 ---
 
-## 🛠️ Technology Stack
+## 🛠️ 7. Technology Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
 | Frontend / UI | Streamlit | Interactive chatbot interface |
 | Programming Language | Python | Application development |
-| RAG Framework | LangChain | Document retrieval and LLM integration |
-| Vector Database | ChromaDB | Store and retrieve embeddings |
-| Embedding Model | all-MiniLM-L6-v2 | Convert text into vectors |
-| Large Language Model | Google Gemini API | Generate context-based answers |
+| RAG Framework | LangChain | RAG pipeline integration |
+| Vector Database | ChromaDB | Vector storage and retrieval |
+| Embedding Model | all-MiniLM-L6-v2 | Generate text embeddings |
+| Large Language Model | Google Gemini API | Context-based answer generation |
 | PDF Processing | pypdf | Extract PDF text |
+| Text Processing | RecursiveCharacterTextSplitter | Divide text into chunks |
 | Configuration | python-dotenv | Manage environment variables |
 | Testing | pytest | Test application components |
 | Version Control | Git and GitHub | Source code management |
 
 ---
 
-## 📁 Project Structure
+## 📁 8. Project Structure
 
 ```text
 docchat/
@@ -189,7 +289,7 @@ docchat/
 
 ---
 
-## 💻 Installation and Setup
+## 💻 9. Installation and Setup
 
 Follow these instructions to run DocChat on your local machine.
 
@@ -208,19 +308,19 @@ Make sure you have:
 git clone https://github.com/sayalimore25/docchat.git
 ```
 
-Navigate to the project directory:
+### Step 2: Navigate to the Project Directory
 
 ```bash
 cd docchat
 ```
 
-### Step 2: Create a Virtual Environment
+### Step 3: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the environment.
+Activate the virtual environment.
 
 **Windows:**
 
@@ -234,7 +334,7 @@ Activate the environment.
 source .venv/bin/activate
 ```
 
-### Step 3: Install Dependencies
+### Step 4: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -242,15 +342,15 @@ pip install -r requirements.txt
 
 The first execution may download the `all-MiniLM-L6-v2` embedding model.
 
-### Step 4: Configure Environment Variables
+### Step 5: Configure Environment Variables
 
-Create a `.env` file using the provided template:
+Create a `.env` file using the provided template.
 
 ```bash
 cp .env.example .env
 ```
 
-On Windows, you can also create `.env` manually.
+On Windows, you can also create the `.env` file manually.
 
 Add your Gemini API key:
 
@@ -260,31 +360,31 @@ GOOGLE_API_KEY=your_actual_api_key
 
 **Important:** Never upload your `.env` file or actual API key to GitHub.
 
-### Step 5: Generate Sample PDF (Optional)
+### Step 6: Generate Sample PDF (Optional)
 
 ```bash
 python data/create_sample_pdf.py
 ```
 
-### Step 6: Run the Application
+### Step 7: Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-Open your browser at:
+Open your browser and navigate to:
 
 ```text
 http://localhost:8501
 ```
 
-### Step 7: Run Unit Tests
+### Step 8: Run Unit Tests
 
 ```bash
 pytest tests/ -v
 ```
 
-### Step 8: Run Evaluation
+### Step 9: Run Evaluation
 
 ```bash
 python evaluate.py --pdf data/sample.pdf --k 4
@@ -294,18 +394,18 @@ Evaluation results are written to `evaluation_results.md` if the evaluation scri
 
 ---
 
-## 🔑 Google Gemini API Configuration
+## 🔑 10. Google Gemini API Configuration
 
-DocChat uses Google's Gemini API for generating responses.
+DocChat uses Google's Gemini API for generating context-based answers.
 
-### How to Get an API Key
+### How to Get a Gemini API Key
 
 1. Visit [Google AI Studio](https://aistudio.google.com/app/apikey).
 2. Sign in using your Google account.
 3. Select **Create API key**.
 4. Create or select a Google Cloud project.
 5. Copy your API key.
-6. Add it to your local `.env` file.
+6. Add the key to your local `.env` file.
 
 Example:
 
@@ -313,78 +413,168 @@ Example:
 GOOGLE_API_KEY=your_actual_api_key
 ```
 
-**Security Note:** Keep your API key private. Never commit API keys to GitHub or share them publicly.
+### API Key Security
+
+- Keep your API key private.
+- Never commit `.env` to GitHub.
+- Add `.env` to `.gitignore`.
+- Regenerate the key if it is accidentally exposed.
+- Use environment variables instead of hardcoding credentials.
 
 ---
 
-## 📊 Evaluation Results
+## 💬 11. Application Usage
 
-DocChat includes an evaluation script to measure the performance of its RAG pipeline.
+After starting DocChat, follow these steps:
 
-Run:
+1. Open the DocChat application.
+2. Navigate to the **Upload Documents** section.
+3. Upload one or more PDF or TXT documents.
+4. Wait until the documents are successfully indexed.
+5. Enter a question related to the uploaded documents.
+6. Receive an AI-generated response based on retrieved information.
+7. Expand the source references to inspect the supporting document excerpts.
+8. Ask follow-up questions to continue the conversation.
+
+### Example Use Case
+
+**Uploaded Document:** Data Structures and Algorithms PDF
+
+**User Question:** Explain the linear search algorithm with a C program.
+
+**Expected Application Behaviour:**
+
+- Retrieve relevant information from the uploaded PDF.
+- Identify the relevant explanation or program.
+- Generate an answer using Gemini.
+- Display supporting document references.
+
+---
+
+## 🧪 12. Testing and Evaluation
+
+DocChat includes a testing and evaluation process to assess the reliability of its individual components and retrieval pipeline.
+
+### Unit Testing
+
+Run the test suite using:
+
+```bash
+pytest tests/ -v
+```
+
+The test modules cover:
+
+| Test File | Testing Area |
+|---|---|
+| test_chunker.py | Text chunking functionality |
+| test_loader.py | PDF and TXT document loading |
+| test_vectorstore.py | Vector database operations |
+
+### RAG Evaluation
+
+Run the evaluation script:
 
 ```bash
 python evaluate.py --pdf data/sample.pdf --k 4
 ```
 
-The following metrics can be reported after running the evaluation.
-
-| Evaluation Metric | Result |
-|---|---|
-| Retrieval Hit Rate | To be measured |
-| Keyword Match Accuracy | To be measured |
-| Average Response Time | To be measured |
-
-**Note:** Update this table using actual results generated by your evaluation script. Do not report estimated values as measured results.
+The evaluation script can be used to assess retrieval performance and response-related measurements according to its implemented evaluation logic.
 
 ---
 
-## ⚠️ Limitations
+## 📊 13. Evaluation Metrics
+
+The following metrics are intended to measure the performance of the DocChat system.
+
+| Metric | Purpose | Result |
+|---|---|---|
+| Retrieval Hit Rate | Measures whether relevant information is retrieved. | To be measured |
+| Keyword Match Accuracy | Measures keyword overlap with expected answers. | To be measured |
+| Average Response Time | Measures the time required to generate responses. | To be measured |
+
+**Note:** Replace the placeholders with actual results generated by the evaluation script. Do not report unmeasured values.
+
+---
+
+## ⚠️ 14. Limitations
 
 1. **Scanned PDFs:** The pypdf library cannot directly extract text from image-only PDFs. OCR processing is required.
-2. **Storage:** Local ChromaDB data is stored on the local filesystem. Its persistence depends on the storage environment.
+2. **Local Storage:** ChromaDB data is stored on the local filesystem, and persistence depends on the execution environment.
 3. **API Rate Limits:** Gemini API requests are subject to the quotas and rate limits of the selected API plan.
 4. **Language Support:** The `all-MiniLM-L6-v2` embedding model is primarily optimized for English.
 5. **Tables and Figures:** Complex tables, diagrams, and images may not be extracted accurately using basic PDF text extraction.
 6. **Internet Dependency:** Gemini API calls require an active internet connection.
+7. **Retrieval Accuracy:** The quality of answers depends on document quality, chunking, retrieval relevance, and the language model.
 
 ---
 
-## 🔮 Future Enhancements
+## 🔮 15. Future Enhancements
 
-The following improvements can make DocChat more powerful:
+The following improvements can make DocChat more powerful and scalable.
 
-- [ ] Hybrid Search using dense embeddings and BM25.
-- [ ] Cross-Encoder Reranking for better retrieval accuracy.
-- [ ] Parent Document Retrieval for improved context.
-- [ ] Persistent Vector Database using Pinecone or Qdrant.
-- [ ] OCR support for scanned PDF documents.
-- [ ] Improved table and image extraction.
-- [ ] RAGAS integration for advanced RAG evaluation.
-- [ ] Docker-based deployment.
-- [ ] Multilingual document retrieval.
-- [ ] User authentication and document management.
+- [ ] **Hybrid Search:** Combine dense vector search with BM25 keyword search.
+- [ ] **Cross-Encoder Reranking:** Improve retrieval accuracy by reranking relevant chunks.
+- [ ] **Parent Document Retrieval:** Retrieve broader context for better answers.
+- [ ] **Persistent Vector Database:** Integrate a hosted vector database such as Pinecone or Qdrant.
+- [ ] **OCR Integration:** Support scanned PDF documents.
+- [ ] **Advanced Document Processing:** Improve table, image, and diagram extraction.
+- [ ] **RAGAS Integration:** Evaluate faithfulness, answer relevance, and context precision.
+- [ ] **Docker Support:** Simplify application setup and environment management.
+- [ ] **Multilingual Support:** Support documents and questions in multiple languages.
+- [ ] **User Authentication:** Add secure user accounts and document management.
 
 ---
 
-## 👩‍💻 Author
+## 📚 16. Learning Outcomes
+
+Through this project, the following technical concepts and practical skills are demonstrated:
+
+- Understanding of Retrieval-Augmented Generation (RAG).
+- Practical implementation of Large Language Model integration.
+- Working with Google Gemini API.
+- Understanding vector embeddings and semantic search.
+- Implementing document processing and text chunking.
+- Working with ChromaDB vector storage.
+- Developing interactive applications using Streamlit.
+- Managing Python dependencies and environment variables.
+- Writing unit tests using pytest.
+- Using Git and GitHub for version control.
+
+---
+
+## 👩‍💻 17. Author
 
 **Sayali Sadanand More**
 
 Engineering Student | AI & Machine Learning Enthusiast
 
-**GitHub:** https://github.com/sayalimore25
+Interested in Artificial Intelligence, Machine Learning, Python Development, and building practical software applications.
+
+**GitHub:** [@sayalimore25](https://github.com/sayalimore25)
+
+**Project Repository:** [DocChat – RAG Chatbot](https://github.com/sayalimore25/docchat)
 
 ---
 
-## ⭐ Acknowledgements
+## 🙏 18. Acknowledgements
 
+Special thanks to the developers and communities behind the technologies used in this project.
+
+- [Python](https://www.python.org/)
+- [Streamlit](https://streamlit.io/)
 - [LangChain](https://www.langchain.com/)
 - [Google AI Studio](https://aistudio.google.com/)
 - [ChromaDB](https://www.trychroma.com/)
 - [Hugging Face](https://huggingface.co/)
-- [Streamlit](https://streamlit.io/)
+- [Pytest](https://docs.pytest.org/)
 
 ---
 
-**If you find this project interesting, consider giving the repository a ⭐ on GitHub!**
+<p align="center">
+  <b>⭐ If you find this project interesting, consider giving the repository a star!</b>
+</p>
+
+<p align="center">
+  Built with Python, RAG, and Google Gemini.
+</p>
