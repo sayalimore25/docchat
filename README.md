@@ -1,11 +1,7 @@
 # 📄 DocChat – RAG Chatbot
 
-> Chat with your PDF and text documents using AI, entirely for free.
-
 <!-- SCREENSHOT PLACEHOLDER
-![DocChat screenshot](docs/screenshot.png)
--->
----
+
 
 ## Table of Contents
 1. [Description](#description)
