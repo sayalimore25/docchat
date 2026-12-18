@@ -2,6 +2,12 @@
 
 ### Chat with your documents using Retrieval-Augmented Generation (RAG).
 
+🌐 Live Demo
+
+Try DocChat here:
+
+https://docchat-rag.streamlit.app/
+
 <p align="center">
   <img width="1881" height="911" alt="image" src="https://github.com/user-attachments/assets/7e9abb71-784c-40df-9a1d-417018522883" />
 </p>
