@@ -1,6 +1,6 @@
 # 📄 DocChat – AI-Powered Document Question Answering System
 
-### Chat with your documents using Retrieval-Augmented Generation (RAG).
+### Chat with your documents using Retrieval-Augmented Generation (RAG) .
 
 🌐 Live Demo
 
